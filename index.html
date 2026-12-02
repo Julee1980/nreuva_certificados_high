@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de certificados – Inglês Paraná</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f6;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e4e4e4;--hair:#d9d9d9;
+  --s1:#257de0;--good:#0a7a1c;--bad:#c4302b;
+  --r1:#84b9f3;--r2:#519ced;--r3:#257de0;--r4:#1b64be;--r5:#0f4a96;
+  --hover:#f0f4fa;
+  --c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#008a17;--c7:#6a4ce2;--c8:#ec4647;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#101010;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;--hair:#343434;
+    --s1:#338ced;--good:#3fc255;--bad:#ee7b78;
+    --r1:#9dc8f7;--r2:#6aabf1;--r3:#338ced;--r4:#2370cd;--r5:#1757ac;
+    --hover:#222a36;
+    --c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#0aac23;--c7:#9887ef;--c8:#eb6263;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:20px;margin:0;font-weight:650}
+.sub{color:var(--ink2);font-size:13px;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input[type=text],input[type=date],input[type=search]{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:8px;padding:7px 10px}
+button{cursor:pointer}
+button:hover{background:var(--hover)}
+button.primary{background:var(--s1);border-color:var(--s1);color:#fff}
+button.primary:hover{filter:brightness(1.08)}
+button.link{border:0;background:none;color:var(--s1);padding:2px 4px;text-decoration:underline}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:16px}
+.drop{border:2px dashed var(--hair);border-radius:14px;padding:44px 20px;text-align:center;background:var(--surface)}
+.drop.over{border-color:var(--s1);background:var(--hover)}
+.drop h2{margin:0 0 6px;font-size:17px}
+.drop p{margin:4px 0;color:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;align-items:center}
+.filters label{display:flex;flex-direction:column;font-size:11px;color:var(--ink2);gap:2px}
+.filters select{min-width:130px;max-width:230px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--hair);margin-bottom:16px}
+.tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 14px;color:var(--ink2)}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--s1);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{border-top:4px solid var(--kc,var(--s1))}
+.kpi .v{font-size:28px;font-weight:650;letter-spacing:-.5px}
+.kpi .l{color:var(--ink2);font-size:12px}
+.kpi .d{font-size:12px;color:var(--ink2);margin-top:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px;margin-bottom:16px}
+.card h3{margin:0 0 2px;font-size:14px}
+.card .hint{color:var(--ink2);font-size:12px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;padding:4px 0;cursor:default}
+.bar .lab{font-size:12.5px;line-height:1.25}
+.bar .trk{height:14px;position:relative}
+.bar .fill{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.bar .val{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums}
+.bar:hover .lab,.bar:hover .val{font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+td.wrapc{white-space:normal}
+th{font-size:12px;color:var(--ink2);font-weight:600;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--hover)}
+tr.sel{background:var(--hover);font-weight:600}
+.scroll{overflow:auto;max-height:560px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input[type=search]{min-width:220px}
+.muted{color:var(--ink2)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11.5px;border:1px solid var(--hair);color:var(--ink2)}
+.pill.yes{color:var(--good);border-color:currentColor}
+.banner{background:var(--hover);border:1px solid var(--hair);border-radius:10px;padding:9px 12px;margin-bottom:14px;font-size:13px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:7px;font-size:12px;white-space:pre-line;max-width:280px;display:none}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+#dlg .box{background:var(--surface);border-radius:14px;padding:20px;max-width:480px;width:100%;border:1px solid var(--hair)}
+#dlg h2{margin:0 0 8px;font-size:17px}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.warn{color:var(--bad);font-size:12.5px;margin-top:6px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+svg text{fill:var(--ink2);font-size:11px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Painel de certificados · Inglês Paraná</h1>
+      <div class="sub" id="sub">Importe a planilha da SEED para começar</div>
+    </div>
+    <div class="actions">
+      <select id="snapSel" aria-label="Posição (data da planilha)" class="hide"></select>
+      <button id="delSnap" class="hide" title="Remove esta posição do histórico guardado neste navegador">Excluir posição</button>
+      <button class="primary" id="btnUp">Importar planilha</button>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv" class="hide">
+    </div>
+  </header>
+
+  <div id="note" class="banner hide"></div>
+
+  <section id="empty" class="drop">
+    <h2>Arraste a planilha aqui ou clique em “Importar planilha”</h2>
+    <p>Aceita .xlsx e .csv no mesmo formato da exportação da SEED (cabeçalho com CGM, Aluno, Escola…).</p>
+    <p>Os arquivos são lidos <b>apenas no seu navegador</b>; nada é enviado a servidor.</p>
+    <p><button class="link" id="btnDemo">Ver com dados fictícios</button></p>
+  </section>
+
+  <section id="app" class="hide">
+    <div class="filters" id="filters"></div>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" data-tab="geral" aria-selected="true">Visão geral</button>
+      <button class="tab" role="tab" data-tab="escolas" aria-selected="false">Escolas</button>
+      <button class="tab" role="tab" data-tab="alunos" aria-selected="false">Alunos</button>
+      <button class="tab" role="tab" data-tab="evolucao" aria-selected="false">Evolução</button>
+    </div>
+    <div id="view"></div>
+  </section>
+</div>
+
+<div id="tip"></div>
+<div id="dlg" role="dialog" aria-modal="true"><div class="box" id="dlgBox"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(n,d=0)=>(n==null||isNaN(n))?'—':n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const num=v=>{if(typeof v==='number')return isFinite(v)?v:null;const s=String(v==null?'':v).trim().replace(/\./g,'').replace(',','.');if(s==='')return null;const n=parseFloat(s);return isNaN(n)?null:n;};
+const yes=v=>/^s/i.test(String(v==null?'':v).trim())?1:0;
+const bandOf=l=>l==null?'—':l<4?'A1':l<7?'A2':l<10?'B1':l<13?'B2':'C1';
+const BANDS=['A1','A2','B1','B2','C1'];
+const isoToBR=d=>d.split('-').reverse().join('/');
+
+/* ---------- estado ---------- */
+let snaps=[];            // [{date,n,rows,demo?}]
+let cur=null, base=null; // datas
+let F={nre:'',mun:'',esc:'',serie:'',curso:'',ativo:''};
+let tab='geral', sortS={k:'n',d:-1}, qS='', qA='', pageA=0, mask=true, showAllSchools=false;
+let dbOk=false, db=null;
+
+/* ---------- armazenamento local (IndexedDB, opcional) ---------- */
+function openDB(){return new Promise(res=>{try{const q=indexedDB.open('painel-certificados',1);q.onupgradeneeded=()=>q.result.createObjectStore('snaps',{keyPath:'date'});q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);q.onblocked=()=>res(null);}catch(e){res(null);}});}
+function tx(mode,fn){return new Promise(res=>{if(!db)return res(null);try{const t=db.transaction('snaps',mode);let r;try{r=fn(t.objectStore('snaps'));}catch(e){return res(null);}t.oncomplete=()=>res(r&&r.result!==undefined?r.result:true);t.onerror=()=>res(null);t.onabort=()=>res(null);}catch(e){res(null);}});}
+
+/* ---------- leitura de arquivo ---------- */
+function parseCSV(text){
+  const first=text.split(/\r?\n/).find(l=>/cgm/i.test(l))||text.split(/\r?\n/)[0]||'';
+  const delim=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':(first.includes('\t')?'\t':',');
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else if(c==='"')q=true;
+    else if(c===delim){row.push(f);f='';}
+    else if(c==='\n'){row.push(f);out.push(row);row=[];f='';}
+    else if(c!=='\r')f+=c;}
+  if(f!==''||row.length){row.push(f);out.push(row);}
+  return out;
+}
+async function readFile(file){
+  if(/\.csv$/i.test(file.name)){return parseCSV(await file.text());}
+  if(typeof XLSX==='undefined')throw new Error('A biblioteca de leitura de Excel não carregou. Exporte a planilha como .csv e tente de novo.');
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf,{type:'array'});
+  // usa a primeira aba que tenha cabeçalho com CGM
+  for(const name of wb.SheetNames){
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
+    if(rows.some(r=>r.some(c=>norm(c)==='cgm')))return rows;
+  }
+  throw new Error('Não encontrei uma aba com a coluna “CGM”.');
+}
+const FIELDS=[
+ ['r',h=>h.startsWith('desc_nre')||h==='nre','NRE'],
+ ['m',h=>h.startsWith('municipio'),'Município'],
+ ['e',h=>h.startsWith('escola'),'Escola'],
+ ['s',h=>h.startsWith('serie'),'Série'],
+ ['n',h=>h==='aluno'||h.startsWith('aluno'),'Aluno'],
+ ['g',h=>h==='cgm','CGM'],
+ ['l',h=>h.startsWith('nivel atu'),'Nível atual'],
+ ['t',h=>h.includes('termometro'),'Termômetro'],
+ ['u',h=>h.startsWith('unidades'),'Unidades'],
+ ['c',h=>h.startsWith('tem certif'),'Tem certificado'],
+ ['a',h=>h.startsWith('ativo'),'Ativo'],
+ ['k',h=>h.startsWith('curso'),'Curso'],
+ ['tc',h=>h.startsWith('total de c'),'Total de certificados']
+];
+function parseRows(raw){
+  let hi=raw.findIndex(r=>r.some(c=>norm(c)==='cgm')&&r.some(c=>norm(c).startsWith('aluno')));
+  if(hi<0)throw new Error('Não encontrei a linha de cabeçalho (colunas “CGM” e “Aluno”).');
+  const hdr=raw[hi].map(norm);
+  const idx={};const missing=[];
+  for(const [k,fn,label] of FIELDS){const i=hdr.findIndex(fn);if(i>=0)idx[k]=i;else missing.push(label);}
+  // nível inicial (CEFR): coluna "nivel inicial" cujos valores parecem A1/B2...
+  const cand=hdr.map((h,i)=>h.startsWith('nivel inic')?i:-1).filter(i=>i>=0);
+  for(const i of cand){const vals=raw.slice(hi+1,hi+40).map(r=>String(r[i]||'').trim()).filter(Boolean);
+    if(vals.length&&vals.every(v=>/^[ABC][12]$/i.test(v))){idx.ci=i;break;}}
+  if(idx.g==null||idx.n==null)throw new Error('Faltam as colunas CGM e/ou Aluno.');
+  let dateTxt=raw.slice(0,hi).map(r=>r.join(' ')).join(' ');
+  const m=dateTxt.match(/posi[cç][aã]o de (\d{2})\/(\d{2})\/(\d{4})/i);
+  const rows=[];
+  for(const r of raw.slice(hi+1)){
+    const g=String(r[idx.g]==null?'':r[idx.g]).trim();
+    if(!g||!String(r[idx.n]||'').trim())continue;
+    const o={g,n:String(r[idx.n]).trim()};
+    o.r=String(r[idx.r]||'').trim();o.m=String(r[idx.m]||'').trim();o.e=String(r[idx.e]||'').trim();o.s=String(r[idx.s]||'').trim();
+    o.l=idx.l!=null?num(r[idx.l]):null;o.t=String(r[idx.t]||'').trim();o.u=idx.u!=null?num(r[idx.u]):null;
+    o.c=idx.c!=null?yes(r[idx.c]):0;o.a=idx.a!=null?yes(r[idx.a]):0;o.k=String(r[idx.k]||'').trim();
+    o.tc=idx.tc!=null?(num(r[idx.tc])||0):0;o.ci=idx.ci!=null?String(r[idx.ci]).trim().toUpperCase():'';
+    rows.push(o);
+  }
+  return {rows,missing,date:m?`${m[3]}-${m[2]}-${m[1]}`:null};
+}
+
+/* ---------- importação ---------- */
+let pending=null;
+function openDlg(html){$('#dlgBox').innerHTML=html;$('#dlg').style.display='flex';}
+function closeDlg(){$('#dlg').style.display='none';pending=null;}
+async function handleFile(file){
+  try{
+    const raw=await readFile(file);
+    const p=parseRows(raw);
+    if(!p.rows.length)throw new Error('Nenhuma linha de aluno encontrada.');
+    let date=p.date;
+    if(!date){const fm=file.name.match(/(\d{4})-(\d{2})-(\d{2})(?!.*\d{4}-\d{2}-\d{2})/);date=fm?fm[0]:new Date().toISOString().slice(0,10);}
+    pending={rows:p.rows,date};
+    const dup=snaps.some(s=>s.date===date&&!s.demo);
+    openDlg(`<h2>Importar posição</h2>
+      <p><b>${fmt(p.rows.length)}</b> alunos em <b>${new Set(p.rows.map(r=>r.e)).size}</b> escolas.</p>
+      <label>Data da posição<br><input type="date" id="dlgDate" value="${esc(date)}"></label>
+      <div class="muted" id="dlgDup" style="font-size:12.5px;margin-top:6px">${dup?'Já existe uma posição nesta data: ela será substituída.':'Será adicionada ao histórico.'}</div>
+      ${p.missing.length?`<div class="warn">Colunas não encontradas (ficarão vazias): ${esc(p.missing.join(', '))}</div>`:''}
+      <div class="row"><button id="dlgNo">Cancelar</button><button class="primary" id="dlgOk">Importar</button></div>`);
+    $('#dlgNo').onclick=closeDlg;
+    $('#dlgDate').onchange=e=>{const d=e.target.value;$('#dlgDup').textContent=snaps.some(s=>s.date===d&&!s.demo)?'Já existe uma posição nesta data: ela será substituída.':'Será adicionada ao histórico.';};
+    $('#dlgOk').onclick=async()=>{
+      const d=$('#dlgDate').value;if(!d)return;
+      const snap={date:d,n:pending.rows.length,rows:pending.rows};
+      snaps=snaps.filter(s=>s.date!==d&&!s.demo);snaps.push(snap);snaps.sort((a,b)=>a.date<b.date?-1:1);
+      cur=d;base=null;closeDlg();
+      const ok=await tx('readwrite',s=>s.put(snap));
+      render();if(!ok&&db===null)note('Seu navegador não permite guardar o histórico: as posições valem só até fechar esta página.');
+    };
+  }catch(e){openDlg(`<h2>Não foi possível ler o arquivo</h2><p>${esc(e.message||e)}</p><div class="row"><button class="primary" id="dlgNo">Fechar</button></div>`);$('#dlgNo').onclick=closeDlg;}
+}
+function note(t){const n=$('#note');n.textContent=t;n.classList.toggle('hide',!t);}
+
+/* ---------- dados fictícios ---------- */
+function demo(){
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  const pick=a=>a[Math.floor(rnd()*a.length)];
+  const nomes=['Ana','Bruno','Camila','Diego','Eduarda','Felipe','Gabriela','Henrique','Isabela','João','Karina','Lucas','Mariana','Nicolas','Olivia','Pedro','Rafaela','Samuel','Tainá','Vitor'];
+  const sob=['Silva','Souza','Oliveira','Santos','Lima','Costa','Ferreira','Pereira','Almeida','Rocha','Kowalski','Mazur'];
+  const nres=[['NRE EXEMPLO A',['Cidade Alfa','Cidade Beta','Cidade Gama']],['NRE EXEMPLO B',['Cidade Delta','Cidade Épsilon']]];
+  const termo=['2. Muito perto – cursando unidade 6','3. Perto – cursando unidade 4 ou 5','4. Distante – cursando unidade 1 a 3'];
+  const rows=[];let cgm=90000000;
+  const escolas=[];nres.forEach(([nre,muns])=>muns.forEach(m=>{for(let i=1;i<=3;i++)escolas.push([nre,m,`C E EXEMPLO ${m.split(' ')[1].toUpperCase()} ${i}`,i]);}));
+  escolas.forEach(([nre,mun,esc,i])=>{
+    const nAl=40+Math.floor(rnd()*60);
+    for(let k=0;k<nAl;k++){
+      const serie=pick(['1ª série','2ª série','3ª série']);
+      const l=Math.round((1+rnd()*rnd()*13+i*0.3)*10)/10;
+      const t=termo[l%1>0.6?0:l%1>0.3?1:2];
+      const c=rnd()<0.12+l/40?1:0;
+      rows.push({g:String(++cgm),n:(pick(nomes)+' '+pick(sob)+' '+pick(sob)).toUpperCase(),r:nre,m:mun,e:esc,s:serie,l,t,u:1+Math.floor(rnd()*6),c,a:rnd()<0.7?1:0,k:pick(['School English','English Plus','English']),tc:c?1+Math.floor(rnd()*2):0,ci:''});
+    }
+  });
+  const prev=rows.map(r=>{const d=rnd()*0.9;return Object.assign({},r,{l:Math.max(1,Math.round((r.l-d)*10)/10),c:r.c&&rnd()<0.8?1:0});});
+  const keep=prev.filter(()=>rnd()<0.97);
+  snaps=[{date:'2026-10-31',n:keep.length,rows:keep,demo:true},{date:'2026-11-30',n:rows.length,rows,demo:true}];
+  cur='2026-11-30';base=null;
+}
+
+/* ---------- agregação ---------- */
+function filt(rows,f=F){return rows.filter(r=>(!f.nre||r.r===f.nre)&&(!f.mun||r.m===f.mun)&&(!f.esc||r.e===f.esc)&&(!f.serie||r.s===f.serie)&&(!f.curso||r.k===f.curso)&&(!f.ativo||(f.ativo==='Sim'?r.a===1:r.a===0)));}
+function agg(rows){
+  let n=rows.length,c=0,a=0,ls=0,ln=0,p=0;
+  for(const r of rows){c+=r.c;a+=r.a;if(r.l!=null){ls+=r.l;ln++;}if(/perto/i.test(r.t))p++;}
+  return {n,c,a,p,cp:n?c/n*100:0,ap:n?a/n*100:0,pp:n?p/n*100:0,lm:ln?ls/ln:null};
+}
+function groupBy(rows,key){const m=new Map();for(const r of rows){const k=typeof key==='function'?key(r):r[key];(m.get(k)||m.set(k,[]).get(k)).push(r);}return m;}
+const curSnap=()=>snaps.find(s=>s.date===cur);
+
+/* ---------- componentes ---------- */
+function bars(items,{color='var(--s1)',unit=''}={}){
+  const max=Math.max(...items.map(i=>i.v),0.0001);
+  return items.map(i=>`<div class="bar" data-tip="${esc(i.tip)}"><div class="lab" title="${esc(i.label)}">${esc(i.label)}</div><div class="trk"><div class="fill" style="width:${i.v/max*100}%;background:${i.color||color}"></div></div><div class="val">${esc(i.text!=null?i.text:fmt(i.v)+unit)}</div></div>`).join('');
+}
+function kpi(l,v,d,c){return `<div class="card kpi" style="--kc:${c||'var(--c1)'}"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d||'&nbsp;'}</div></div>`;}
+function pillYN(v){return v?'<span class="pill yes">Sim</span>':'<span class="pill">Não</span>';}
+const initials=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).join('. ')+'.';
+const shownName=r=>mask?initials(r.n):r.n;
+
+/* ---------- filtros ---------- */
+function renderFilters(){
+  const rows=curSnap().rows;
+  const opts=(key,pre)=>[...new Set(rows.filter(pre).map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+  const sel=(id,label,key,list)=>`<label>${label}<select data-f="${id}"><option value="">Todos</option>${list.map(o=>`<option ${F[id]===o?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+  $('#filters').innerHTML=
+    sel('nre','NRE','r',opts('r',()=>true))+
+    sel('mun','Município','m',opts('m',r=>!F.nre||r.r===F.nre))+
+    sel('esc','Escola','e',opts('e',r=>(!F.nre||r.r===F.nre)&&(!F.mun||r.m===F.mun)))+
+    sel('serie','Série','s',opts('s',()=>true))+
+    sel('curso','Curso','k',opts('k',()=>true))+
+    sel('ativo','Ativo','a',['Sim','Não'])+
+    `<button class="link" id="clr">Limpar filtros</button>`;
+  document.querySelectorAll('[data-f]').forEach(s=>s.onchange=()=>{
+    const k=s.dataset.f;F[k]=s.value;
+    if(k==='nre'){F.mun='';F.esc='';}if(k==='mun')F.esc='';
+    pageA=0;render();
+  });
+  $('#clr').onclick=()=>{F={nre:'',mun:'',esc:'',serie:'',curso:'',ativo:''};pageA=0;render();};
+}
+
+/* ---------- visão geral ---------- */
+function viewGeral(rows){
+  const a=agg(rows);
+  const prevSnap=[...snaps].reverse().find(s=>s.date<cur);
+  let dCert='',dLvl='';
+  if(prevSnap){const pa=agg(filt(prevSnap.rows));dCert=`${a.cp-pa.cp>=0?'+':''}${fmt(a.cp-pa.cp,1)} p.p. vs ${isoToBR(prevSnap.date)}`;if(a.lm!=null&&pa.lm!=null)dLvl=`${a.lm-pa.lm>=0?'+':''}${fmt(a.lm-pa.lm,2)} vs ${isoToBR(prevSnap.date)}`;}
+  let h=`<div class="kpis">
+    ${kpi('Alunos',fmt(a.n),`${fmt(new Set(rows.map(r=>r.e)).size)} escolas`,'var(--c1)')}
+    ${kpi('Com certificado',fmt(a.cp,1)+'%',dCert||`${fmt(a.c)} alunos`,'var(--c6)')}
+    ${kpi('Ativos na plataforma',fmt(a.ap,1)+'%',`${fmt(a.a)} alunos`,'var(--c3)')}
+    ${kpi('Nível médio atual',fmt(a.lm,2),dLvl||'escala numérica da plataforma','var(--c7)')}
+    ${kpi('Perto de certificar',fmt(a.pp,1)+'%',`${fmt(a.p)} alunos (termômetro)`,'var(--c4)')}
+  </div>`;
+  // faixas
+  const bc=new Map(BANDS.map(b=>[b,0]));rows.forEach(r=>{const b=bandOf(r.l);if(bc.has(b))bc.set(b,bc.get(b)+1);});
+  const bandItems=BANDS.map((b,i)=>({label:b,v:bc.get(b),color:`var(--c${[3,1,7,5,2][i]})`,tip:`${b}: ${fmt(bc.get(b))} alunos (${fmt(a.n?bc.get(b)/a.n*100:0,1)}%)`,text:`${fmt(bc.get(b))}`}));
+  // termômetro
+  const tg=[...groupBy(rows,r=>r.t||'(sem informação)')].sort((x,y)=>x[0].localeCompare(y[0],'pt-BR',{numeric:true}));
+  const tItems=tg.map(([k,v],i)=>({color:`var(--c${[6,4,2,8,7][i%5]})`,label:k.replace(/^\d+\.\s*/,''),v:v.length,tip:`${k}\n${fmt(v.length)} alunos (${fmt(a.n?v.length/a.n*100:0,1)}%)`}));
+  // série e curso
+  const pctGroup=key=>[...groupBy(rows,r=>r[key]||'(sem informação)')].sort((x,y)=>x[0].localeCompare(y[0],'pt-BR',{numeric:true})).map(([k,v],i)=>{const g=agg(v);return {color:`var(--c${[1,2,3,4,5,6,7,8][i%8]})`,label:k,v:g.cp,text:fmt(g.cp,1)+'%',tip:`${k}\n${fmt(g.n)} alunos · ${fmt(g.c)} com certificado (${fmt(g.cp,1)}%)`};});
+  h+=`<div class="grid2">
+    <div class="card"><h3>Faixa atual dos alunos</h3><div class="hint">Estimada pelo nível numérico atual (A1 &lt;4 · A2 4–6 · B1 7–9 · B2 10–12 · C1 13+)</div>${bars(bandItems)}</div>
+    <div class="card"><h3>Termômetro do próximo certificado</h3><div class="hint">Número de alunos por situação</div>${bars(tItems)}</div>
+    <div class="card"><h3>% com certificado por série</h3><div class="hint">Passe o mouse para ver os números</div>${bars(pctGroup('s'))}</div>
+    <div class="card"><h3>% com certificado por curso</h3><div class="hint">&nbsp;</div>${bars(pctGroup('k'))}</div>
+  </div>`;
+  return h;
+}
+
+/* ---------- escolas ---------- */
+function schoolStats(rows){
+  return [...groupBy(rows,r=>r.e+'||'+r.m)].map(([k,v])=>{const g=agg(v);const [e,m]=k.split('||');return Object.assign({e,m},g);});
+}
+function viewEscolas(rows){
+  let list=schoolStats(rows);
+  if(qS)list=list.filter(s=>norm(s.e+' '+s.m).includes(norm(qS)));
+  const k=sortS.k;
+  list.sort((x,y)=>{const a=x[k],b=y[k];const c=(typeof a==='string')?a.localeCompare(b,'pt-BR'):((a==null?-1:a)-(b==null?-1:b));return c*sortS.d;});
+  const cols=[['e','Escola',0],['m','Município',0],['n','Alunos',1],['cp','Com cert. %',1],['ap','Ativos %',1],['lm','Nível médio',1],['pp','Perto %',1]];
+  const lim=showAllSchools?list.length:100;
+  return `<div class="card"><div class="tools"><input type="search" id="qS" placeholder="Buscar escola ou município" value="${esc(qS)}"><span class="muted">${fmt(list.length)} escolas · clique numa linha para filtrar por ela</span></div>
+  <div class="scroll"><table><thead><tr>${cols.map(([key,l,n])=>`<th class="${n?'num':''}" data-sort="${key}">${l}${sortS.k===key?(sortS.d<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>
+  ${list.slice(0,lim).map(s=>`<tr data-esc="${esc(s.e)}" class="${F.esc===s.e?'sel':''}" style="cursor:pointer"><td>${esc(s.e)}</td><td>${esc(s.m)}</td><td class="num">${fmt(s.n)}</td><td class="num">${fmt(s.cp,1)}</td><td class="num">${fmt(s.ap,1)}</td><td class="num">${fmt(s.lm,2)}</td><td class="num">${fmt(s.pp,1)}</td></tr>`).join('')}
+  </tbody></table></div>${list.length>lim?`<div class="pager"><button id="moreS">Mostrar todas (${fmt(list.length)})</button></div>`:''}</div>`;
+}
+
+/* ---------- alunos ---------- */
+function viewAlunos(rows){
+  let list=rows;
+  if(qA){const q=norm(qA);list=list.filter(r=>norm(r.n).includes(q)||r.g.includes(qA.trim()));}
+  const PS=50,pages=Math.max(1,Math.ceil(list.length/PS));if(pageA>=pages)pageA=pages-1;
+  const slice=list.slice(pageA*PS,pageA*PS+PS);
+  return `<div class="card"><div class="tools"><input type="search" id="qA" placeholder="Buscar por nome ou CGM" value="${esc(qA)}">
+    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="mask" ${mask?'checked':''}> Ocultar nomes</label>
+    <button id="copyA">Copiar lista filtrada</button><span class="muted">${fmt(list.length)} alunos</span></div>
+  <div class="scroll"><table><thead><tr><th>Aluno</th><th>CGM</th><th>Escola</th><th>Série</th><th class="num">Nível atual</th><th>Termômetro</th><th>Certificado</th><th>Ativo</th></tr></thead><tbody>
+  ${slice.map(r=>`<tr><td>${esc(shownName(r))}</td><td>${esc(r.g)}</td><td>${esc(r.e)}</td><td>${esc(r.s)}</td><td class="num">${fmt(r.l,1)} <span class="muted">${bandOf(r.l)}</span></td><td>${esc(r.t.replace(/^\d+\.\s*/,''))}</td><td>${pillYN(r.c)}</td><td>${pillYN(r.a)}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="pager"><button id="pv" ${pageA?'':'disabled'}>‹</button><span class="muted">Página ${pageA+1} de ${pages}</span><button id="nx" ${pageA<pages-1?'':'disabled'}>›</button></div></div>`;
+}
+
+/* ---------- evolução ---------- */
+function lineChart(pts){
+  const W=900,H=220,L=44,R=14,T=14,B=30;
+  const ys=pts.map(p=>p.y),lo=Math.min(...ys),hi=Math.max(...ys);
+  const pad=(hi-lo)*0.2||1,y0=Math.max(0,lo-pad),y1=hi+pad;
+  const X=i=>L+(pts.length===1?0.5:i/(pts.length-1))*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+  let g='';for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(v,1)}</text>`;}
+  const path=pts.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p.y)}`).join(' ');
+  const dots=pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="16" fill="transparent" data-tip="${esc(p.tip)}"/><text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(p.x)}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução ao longo das posições">${g}<path d="${path}" fill="none" stroke="var(--s1)" stroke-width="2"/>${dots}</svg>`;
+}
+function viewEvolucao(){
+  if(snaps.length<2)return `<div class="card"><h3>Evolução</h3><p class="muted">Importe pelo menos duas posições (por exemplo, 31/10 e 30/11) para comparar. Cada importação é guardada neste navegador, com a data da planilha.</p></div>`;
+  const dates=snaps.map(s=>s.date);
+  if(!base||base===cur||!dates.includes(base))base=[...dates].reverse().find(d=>d<cur)||dates[0];
+  const A=filt(snaps.find(s=>s.date===base).rows),B=filt(curSnap().rows);
+  const mapA=new Map(A.map(r=>[r.g,r]));
+  let matched=0,gained=0,dl=0,dln=0,adv=0,novos=0;
+  const bySchool=new Map();
+  for(const r of B){const o=mapA.get(r.g);if(!o){novos++;continue;}matched++;
+    if(!o.c&&r.c)gained++;
+    let d=null;if(r.l!=null&&o.l!=null){d=r.l-o.l;dl+=d;dln++;if(Math.floor(r.l)>Math.floor(o.l))adv++;}
+    const s=bySchool.get(r.e)||bySchool.set(r.e,{e:r.e,m:r.m,n:0,g:0,d:0,dn:0}).get(r.e);
+    s.n++;if(!o.c&&r.c)s.g++;if(d!=null){s.d+=d;s.dn++;}}
+  const bset=new Set(B.map(r=>r.g));const saiu=A.filter(r=>!bset.has(r.g)).length;
+  const sch=[...bySchool.values()].map(s=>Object.assign(s,{dm:s.dn?s.d/s.dn:null})).sort((x,y)=>y.g-x.g||(y.dm||0)-(x.dm||0));
+  const pts=snaps.map(s=>{const g=agg(filt(s.rows));return {x:isoToBR(s.date).slice(0,5),y:g.cp,tip:`${isoToBR(s.date)}\n${fmt(g.cp,1)}% com certificado\n${fmt(g.n)} alunos`};});
+  return `<div class="filters"><label>Comparar com<select id="baseSel">${dates.filter(d=>d!==cur).map(d=>`<option value="${d}" ${d===base?'selected':''}>${isoToBR(d)}</option>`).join('')}</select></label><span class="muted">vs. posição de ${isoToBR(cur)} (selecionada no topo). Os filtros acima também valem aqui.</span></div>
+  <div class="kpis">
+   ${kpi('Novos certificados',fmt(gained),`entre ${fmt(matched)} alunos presentes nas duas posições`,'var(--c6)')}
+   ${kpi('Ganho médio de nível',(dl/(dln||1)>=0?'+':'')+fmt(dln?dl/dln:null,2),'escala numérica da plataforma','var(--c7)')}
+   ${kpi('Subiram de nível inteiro',fmt(adv),dln?fmt(adv/dln*100,1)+'% dos comparáveis':'','var(--c3)')}
+   ${kpi('Alunos novos / que saíram',`${fmt(novos)} / ${fmt(saiu)}`,'pelo CGM','var(--c2)')}
+  </div>
+  <div class="card" style="margin-bottom:16px"><h3>% de alunos com certificado por posição</h3><div class="hint">Com os filtros atuais</div>${lineChart(pts)}</div>
+  <div class="card"><h3>Escolas com mais novos certificados</h3><div class="hint">Entre as comparáveis nas duas posições</div><div class="scroll"><table><thead><tr><th>Escola</th><th>Município</th><th class="num">Alunos</th><th class="num">Novos cert.</th><th class="num">Ganho médio de nível</th></tr></thead><tbody>
+  ${sch.slice(0,60).map(s=>`<tr><td>${esc(s.e)}</td><td>${esc(s.m)}</td><td class="num">${fmt(s.n)}</td><td class="num">${fmt(s.g)}</td><td class="num">${s.dm==null?'—':(s.dm>=0?'+':'')+fmt(s.dm,2)}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+}
+
+/* ---------- render principal ---------- */
+function render(){
+  const has=snaps.length>0;
+  $('#empty').classList.toggle('hide',has);$('#app').classList.toggle('hide',!has);
+  $('#snapSel').classList.toggle('hide',!has);$('#delSnap').classList.toggle('hide',!has||!!(curSnap()&&curSnap().demo));
+  if(!has){$('#sub').textContent='Importe a planilha da SEED para começar';return;}
+  if(!curSnap())cur=snaps[snaps.length-1].date;
+  $('#snapSel').innerHTML=[...snaps].reverse().map(s=>`<option value="${s.date}" ${s.date===cur?'selected':''}>Posição de ${isoToBR(s.date)}</option>`).join('');
+  const cs=curSnap();
+  $('#sub').textContent=`Posição de ${isoToBR(cur)} · ${fmt(cs.n)} alunos · ${snaps.length} ${snaps.length>1?'posições guardadas':'posição guardada'}`;
+  if(cs.demo)note('Dados fictícios, só para demonstração. Importe a planilha real para ver os seus números.');else if(!dbOk)note('Este navegador não guarda o histórico entre visitas; as posições valem até fechar a página.');else note('');
+  renderFilters();
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===tab));
+  const rows=filt(cs.rows);
+  const v=$('#view');
+  if(!rows.length&&tab!=='evolucao'){v.innerHTML='<div class="card muted">Nenhum aluno com esses filtros.</div>';return;}
+  v.innerHTML=tab==='geral'?viewGeral(rows):tab==='escolas'?viewEscolas(rows):tab==='alunos'?viewAlunos(rows):viewEvolucao();
+  bind();
+}
+function bind(){
+  const on=(id,ev,fn)=>{const e=document.getElementById(id);if(e)e[ev]=fn;};
+  on('qS','oninput',e=>{qS=e.target.value;const p=e.target.selectionStart;render();const n=$('#qS');n.focus();n.setSelectionRange(p,p);});
+  on('moreS','onclick',()=>{showAllSchools=true;render();});
+  document.querySelectorAll('[data-sort]').forEach(th=>th.onclick=()=>{const k=th.dataset.sort;sortS=sortS.k===k?{k,d:-sortS.d}:{k,d:(k==='e'||k==='m')?1:-1};render();});
+  document.querySelectorAll('tr[data-esc]').forEach(tr=>tr.onclick=()=>{const e=tr.dataset.esc;F.esc=F.esc===e?'':e;render();});
+  on('qA','oninput',e=>{qA=e.target.value;pageA=0;const p=e.target.selectionStart;render();const n=$('#qA');n.focus();n.setSelectionRange(p,p);});
+  on('mask','onchange',e=>{mask=e.target.checked;render();});
+  on('pv','onclick',()=>{pageA--;render();});on('nx','onclick',()=>{pageA++;render();});
+  on('baseSel','onchange',e=>{base=e.target.value;render();});
+  on('copyA','onclick',async e=>{
+    let list=filt(curSnap().rows);if(qA){const q=norm(qA);list=list.filter(r=>norm(r.n).includes(q)||r.g.includes(qA.trim()));}
+    const tsv=['Aluno\tCGM\tNRE\tMunicípio\tEscola\tSérie\tNível atual\tTermômetro\tCertificado\tAtivo\tCurso'].concat(list.map(r=>[shownName(r),r.g,r.r,r.m,r.e,r.s,r.l==null?'':String(r.l).replace('.',','),r.t,r.c?'Sim':'Não',r.a?'Sim':'Não',r.k].join('\t'))).join('\n');
+    try{await navigator.clipboard.writeText(tsv);e.target.textContent='Copiado ✓';}catch(x){e.target.textContent='Não foi possível copiar';}
+    setTimeout(()=>{const b=$('#copyA');if(b)b.textContent='Copiar lista filtrada';},1800);
+  });
+}
+
+/* ---------- eventos globais ---------- */
+$('#btnUp').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)handleFile(f);};
+$('#btnDemo').onclick=()=>{demo();render();};
+$('#snapSel').onchange=e=>{cur=e.target.value;base=null;pageA=0;render();};
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;tab=b.dataset.tab;render();};
+$('#delSnap').onclick=()=>{
+  openDlg(`<h2>Excluir posição de ${isoToBR(cur)}?</h2><p class="muted">Remove esta posição do histórico guardado neste navegador. A planilha original não é afetada.</p><div class="row"><button id="dlgNo">Cancelar</button><button class="primary" id="dlgOk">Excluir</button></div>`);
+  $('#dlgNo').onclick=closeDlg;
+  $('#dlgOk').onclick=async()=>{const d=cur;snaps=snaps.filter(s=>s.date!==d);await tx('readwrite',s=>s.delete(d));cur=snaps.length?snaps[snaps.length-1].date:null;base=null;closeDlg();render();};
+};
+const dz=$('#empty');
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over');}));
+document.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)handleFile(f);});
+const tip=$('#tip');
+document.addEventListener('mousemove',e=>{
+  const t=e.target.closest&&e.target.closest('[data-tip]');
+  if(!t){tip.style.display='none';return;}
+  tip.textContent=t.getAttribute('data-tip');tip.style.display='block';
+  const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=e.clientY+16>innerHeight-tip.offsetHeight?e.clientY-tip.offsetHeight-10:e.clientY+16;
+  tip.style.left=x+'px';tip.style.top=y+'px';
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg();});
+
+/* ---------- inicialização ---------- */
+(async function init(){
+  db=await openDB();dbOk=!!db;
+  if(db){const all=await tx('readonly',s=>s.getAll());if(Array.isArray(all)){snaps=all.sort((a,b)=>a.date<b.date?-1:1);if(snaps.length)cur=snaps[snaps.length-1].date;}}
+  render();
+})();
+})();
+</script>
+</body>
+</html>
